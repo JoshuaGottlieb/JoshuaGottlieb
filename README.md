@@ -1,63 +1,55 @@
-# Overview
-I am a data scientist and software engineer specializing in extracting actionable intelligence from data. With a strong academic background in mathematics and data science, I am transitioning into a data science career.
+# Joshua Gottlieb
 
-I am trained in modern data science practices, modern AI practices, agentic workflows, and machine learning infrastructure and implementation. I am passionate about coding with an emphasis on craftsmanship, clean code, code readability, and documentation. I showcase my work publicly on Github and enjoy tackling challenging problems that force me to expand my repertoire and learn new technologies.
+**AI Engineer: agentic systems and LLM evaluation.** I build multi-agent LLM systems and measure whether they work: benchmarks with held-out test sets, baselines to beat, citation checks, and a cost on every model call.
 
-I am well versed in the Python data science ecosystem and data science infrastructure and design, including data curation, data visualization, and business intelligence. My experience is broad, with knowledge of LLMs, computer vision, natural language processing, data wrangling, and a wide variety of data modeling techniques.
+Pittsburgh, PA (open to remote) · [LinkedIn](https://www.linkedin.com/in/joshua-gottlieb/) · M.S. Data Science, Pace University (4.0 GPA) · Agentic AI Program certificate, Carnegie Mellon University
 
-# Projects
-## Agentic and Neural Network Projects
+---
 
-### Deep Learning Using the NYC Yellow Taxi Dataset
+## Featured: SEC Filing Research Agent
 
-Repository: [Deep Learning NYC Taxi](https://github.com/JoshuaGottlieb/DL-NYC-Taxi)
+**[SEC-Filing-Research-Agent](https://github.com/JoshuaGottlieb/SEC-Filing-Research-Agent)** compares a company's 10-K and 10-Q filings across periods, ranks material changes, and writes a research brief in which every claim is backed by a verbatim quote from the filing.
 
-### Computer Vision Transfer Learning Using VGG16, ResNet50, and InceptionV3
+| On the held-out test set | Agent | Single-prompt Claude Opus baseline |
+|---|---|---|
+| Claims not supported by their quotes | **0 of 58** | 14 of 56 (25%) |
+| Claims citing the wrong period | **0 of 58** | 2 of 56 |
 
-Repository: [Computer Vision Transfer Learning](https://github.com/JoshuaGottlieb/CV-Flowers-Transfer-Learning)
+- **Design:** a deterministic LangGraph controller (code, not a model, decides the route), Tree-of-Thought search with a Claude Haiku generator and critic, and a fresh-context Claude Opus judge that sees only each claim and its quote.
+- **Retrieval:** hybrid BM25 and dense search with cross-encoder reranking over SEC EDGAR filings; 44/48 recall@5 on the test set.
+- **Evaluation:** a 130-item benchmark reviewed by a person, with separate tune and test splits.
+- **Built to run under constraints:** per-run spending caps, a ledger of every model call's tokens, cost and latency, a replay cache, resumable runs, a Streamlit review app, and about 2,100 unit tests.
 
-### ModelBot Data Science Tool
+<img src="https://raw.githubusercontent.com/JoshuaGottlieb/SEC-Filing-Research-Agent/main/docs/images/architecture.svg" alt="SEC Filing Research Agent architecture" width="720">
 
-Repository: [ModelBot](https://github.com/JoshuaGottlieb/TinyTroupeSimulation/tree/main/src/deliverable-03)
+---
 
-### Facial Recognition with Deepface
+## Selected projects
 
-Repository: [Facial Recognition with Deepface](https://github.com/JoshuaGottlieb/Facial-Recognition-with-Deepface)
+### LLMs and agents
+- **[ModelBot](https://github.com/JoshuaGottlieb/TinyTroupeSimulation/tree/main/src/deliverable-03)**: a FastAPI app on Llama 3 8B that automates data preparation, model selection, tuning, and cross-validation in scikit-learn, then writes PDF reports for non-technical users. The [TinyTroupeSimulation](https://github.com/JoshuaGottlieb/TinyTroupeSimulation) repo also holds multi-agent persona simulations built with Microsoft TinyTroupe.
+- **[Chatbot Credibility Scorer](https://github.com/JoshuaGottlieb/Chatbot-Credibility-Scorer)**: rates the credibility of websites a chatbot cites, using sentence-transformer embeddings and a neural network; 72.1% accuracy on six classes vs. 59.0% for an SVC baseline.
 
-### Sketch to Image Generation Using Conditional GAN
+### Explainability and research
+- **[SHAP Feature Selection](https://github.com/JoshuaGottlieb/SHAP-Feature-Selection)** (M.S. team capstone, presented at Pace's CS conference): one-pass MAX and SUM algorithms that use SHAP values to choose features. Across about 2,400 experiments, SHAP selection had the best test PR AUC in 24 of 50 dataset-model pairs, against 17 for mutual information, ReliefF, and mRMR combined.
+- **[LIME and SHAP on heart-disease data](https://github.com/JoshuaGottlieb/MLI-LIME-SHAP)**: explaining four model types' mortality predictions.
 
-Repository: [Rest of the Owl](https://github.com/JoshuaGottlieb/Rest-of-the-Owl)
+### Deep learning and computer vision
+- **[NYC taxi trip duration](https://github.com/JoshuaGottlieb/DL-NYC-Taxi)**: neural networks on up to 6.25M rides (R² = 0.82), with data drift analysis across pre- and post-COVID 2020 data.
+- **[Transfer learning](https://github.com/JoshuaGottlieb/CV-Flowers-Transfer-Learning)** with VGG16, ResNet50, and InceptionV3.
+- **[Facial recognition](https://github.com/JoshuaGottlieb/Facial-Recognition-with-Deepface)** with DeepFace, MediaPipe, and RetinaFace.
+- **[Sketch-to-image generation](https://github.com/JoshuaGottlieb/Rest-of-the-Owl)** with a conditional GAN.
 
-## Machine Learning Interpretability and Explainability Projects
+### Data engineering and analytics
+- **[NY crime data in SQL](https://github.com/JoshuaGottlieb/NY-Crime-Data-SQL)**: NYPD arrest, complaint, and shooting data (2006–2023) cleaned into a SQL database.
+- **[Airbnb graph analysis in Neo4j](https://github.com/JoshuaGottlieb/AirBnB-Neo4j)**: hosts, listings, and guests as a graph for recommendation and profiling.
+- **[Anomaly detection](https://github.com/JoshuaGottlieb/Anomaly-Detection-SKLearn)** on unlabeled financial data with Isolation Forests and Gaussian Mixture Models.
 
-### Non-Iterative Feature Selection Using SHAP Explainability
+---
 
-Repository: [SHAP Feature Selection](https://github.com/JoshuaGottlieb/SHAP-Feature-Selection)
+## Tools I use
 
-### Machine Learning Explainability with LIME and SHAP on Heart Disease Data
-
-Repository: [Machine Learning Explainability LIME/SHAP](https://github.com/JoshuaGottlieb/MLI-LIME-SHAP)
-
-## Data Wrangling and Database Projects
-
-### NY Crime Data SQL
-
-Repository: [NY Crime Data SQL](https://github.com/JoshuaGottlieb/NY-Crime-Data-SQL)
-
-### AirBnB Graph Database with Neo4j
-
-Repository: [AirBnB-Neo4j](https://github.com/JoshuaGottlieb/AirBnB-Neo4j)
-
-## Natural Language Processing, Time Series, and Anomaly Detection Projects
-
-### Anomaly Detection Using Isolation Forests and Gaussian Mixture Models in Unlabeled Financial Data
-
-Repository: [Anomaly Detection Scikit-Learn](https://github.com/JoshuaGottlieb/Anomaly-Detection-SKLearn)
-
-### Music Genre Predictions by Song Lyrics Using Word2Vec and Topic Modeling
-Repository: [NLP-Genre-Classification](https://github.com/JoshuaGottlieb/NLP-Genre-Classification)
-
-### Predicting Sunspots Using Time Series with Prophet
-Repository: [Sunspot-Timeseries](https://github.com/JoshuaGottlieb/Sunspot-Timeseries)
-
-</details>
+- **Agents and LLMs:** LangGraph, LangChain, MCP, Claude API, OpenAI API, Together AI, Pydantic
+- **Evaluation and retrieval:** benchmark design, LLM-as-judge, BM25 and dense hybrid search, cross-encoder reranking, Chroma
+- **ML:** PyTorch, TensorFlow, scikit-learn, XGBoost, SHAP, LIME, Hugging Face
+- **Data and engineering:** Python, SQL, DuckDB, PostgreSQL, Neo4j, FastAPI, Streamlit, pytest, Git
